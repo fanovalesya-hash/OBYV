@@ -1,0 +1,98 @@
+﻿<Window x:Class="OBYV.Views.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OBYV.Views"
+        mc:Ignorable="d"
+        Title="Заказ"
+        Height="620" Width="900"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource AdditionalBgBrush}" Padding="10" CornerRadius="4" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Клиент:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="CustomerCombo" Width="260" Height="28" Margin="0,0,20,0"
+                          DisplayMemberPath="FullName"/>
+
+                <TextBlock Text="Дата заказа:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <DatePicker x:Name="OrderDatePicker" Width="140"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="10" CornerRadius="4" Margin="0,0,0,10">
+            <WrapPanel Orientation="Horizontal">
+                <TextBlock Text="Товар/размер:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="StockItemCombo" Width="360" Height="28" Margin="0,0,12,0"
+                          DisplayMemberPath="DisplayText"/>
+
+                <TextBlock Text="Кол-во:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="QtyBox" Width="55" Height="28" Text="1" Margin="0,0,12,0"/>
+
+                <Button Content="Добавить позицию" Click="AddItem_Click"/>
+            </WrapPanel>
+        </Border>
+
+        <DataGrid Grid.Row="2" x:Name="ItemsGrid"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  RowHeight="50">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding ProductName}" Width="*"/>
+                <DataGridTextColumn Header="Размер" Binding="{Binding SizeValue}" Width="70"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding UnitPrice, StringFormat={}{0:N0} ₽}" Width="100"/>
+
+                <DataGridTemplateColumn Header="Количество" Width="130">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Button Content="-" Width="26" Padding="0" Tag="{Binding}" Click="DecQty_Click"/>
+                                <TextBlock Text="{Binding Quantity}" Width="30" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Content="+" Width="26" Padding="0" Tag="{Binding}" Click="IncQty_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Subtotal, StringFormat={}{0:N0} ₽}" Width="110"/>
+
+                <DataGridTemplateColumn Header="" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Удалить" Background="#C0392B" Tag="{Binding}" Click="RemoveItem_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="3" Background="{StaticResource AdditionalBgBrush}" Padding="10" CornerRadius="4" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Итого по заказу:" FontSize="15" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="TotalText" FontSize="18" FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Отмена" Background="#888888" Width="100" Margin="0,0,8,0" Click="Cancel_Click"/>
+                    <Button Content="Сохранить" Width="120" Click="Save_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
